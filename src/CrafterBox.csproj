@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net11.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Features>$(Features);runtime-async=on</Features>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<PublishAot>true</PublishAot>
+
+		<CompressionEnabled>false</CompressionEnabled>
+
+		<Http3Support>false</Http3Support>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<StackTraceLineNumberSupport>true</StackTraceLineNumberSupport>
+		<UseSizeOptimizedLinq>false</UseSizeOptimizedLinq>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
+		<DefineConstants>$(DefineConstants);WINDOWS</DefineConstants>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
+		<DefineConstants>$(DefineConstants);LINUX</DefineConstants>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="System.Device.Gpio" Version="4.3.0" />
+	</ItemGroup>
+</Project>

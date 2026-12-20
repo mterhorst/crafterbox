@@ -1,0 +1,31 @@
+{
+  "version": "3.0",
+  "defaultProvider": "jsdelivr",
+  "libraries": [
+    {
+      "library": "lit/dist@3.3.3",
+      "destination": "wwwroot/lib",
+      "fileMappings": [
+        {
+          "root": "core",
+          "files": [
+            "lit-core.min.js"
+          ]
+        }
+      ]
+    },
+    {
+      "library": "uplot@1.6.32",
+      "destination": "wwwroot/lib",
+      "fileMappings": [
+        {
+          "root": "dist",
+          "files": [
+            "uPlot.esm.js",
+            "uPlot.min.css"
+          ]
+        }
+      ]
+    }
+  ]
+}

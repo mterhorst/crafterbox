@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+        @font-face {
+            font-display: swap;
+            font-family: 'Bungee';
+            font-style: normal;
+            font-weight: 400;
+            src: url('../fonts/bungee-v17-latin-regular.woff2') format('woff2');
+        }
+
+        body {
+            width: 1600px;
+            height: 1200px;
+            background: white;
+            margin: 0;
+            position: relative;
+        }
+
+        friendly-date {
+            --date-font-size: 45px;
+            --date-font-family: Bungee;
+            --date-color: #fff;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            -webkit-text-stroke: 2px #000;
+        }
+
+        full-date {
+            --date-font-size: 40px;
+            --date-font-family: Bungee;
+            --date-color: #fff;
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            backdrop-filter: blur(10px);
+            background-color: #00000029;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        maya-calendar {
+            --icon-numeral-width: 60px;
+            --icon-numeral-height: 90px;
+            --icon-glyph-width: 90px;
+            --icon-glyph-height: 90px;
+            --grid-gap: 8px;
+            --icon-fill: #fff;
+            position: absolute;
+            top: 50%;
+            right: 0;
+            transform: translateY(-50%);
+            margin: 0 8px 0 0;
+            backdrop-filter: blur(10px);
+            background-color: #00000029;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        az-maps {
+            --text-font-family: Bungee;
+            --text-color: #fff;
+            --temp-font-size: 40px;
+            --temp-color: #fff;
+            --phrase-font-size: 18px;
+            --phrase-color: #fff;
+            --last-year-font-size: 16px;
+            --last-year-color: #fff;
+            --celsius-color: #fff;
+            --precipitation-color: #fff;
+            --precipitation-measure-color: #fff;
+            --weather-icon-color: #fff;
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            margin: 0 0 0 8px;
+            backdrop-filter: blur(10px);
+            background-color: #00000029;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        useless-facts {
+            --fact-font-size: 32px;
+            --fact-font-family: Bungee;
+            --fact-color: #fff;
+            position: absolute;
+            bottom: 0;
+            -webkit-text-stroke: 2px #000;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script type="module">
+        import './components/friendly-date.js';
+        import './components/full-date.js';
+        import './components/maya-calendar.js';
+        import './components/useless-facts.js';
+        import './components/az-maps.js';
+        import { html, render } from '../../lib/lit-core.min.js';
+
+        const overlayInfo = await (await fetch('/api/device/inky_overlay_info')).json();
+
+        if (overlayInfo.backgroundImage) {
+            document.body.style.backgroundImage = `url('${overlayInfo.backgroundImage}')`;
+            document.body.style.backgroundSize = '1600px 1200px';
+            document.body.style.backgroundRepeat = 'no-repeat';
+        }
+
+        const template = html`
+            <friendly-date></friendly-date>
+            <full-date></full-date>
+            <maya-calendar></maya-calendar>
+            <useless-facts></useless-facts>
+            <az-maps .overlayInfo=${overlayInfo}></az-maps>
+        `;
+        render(template, document.getElementById('app'));
+    </script>
+</body>
+</html>

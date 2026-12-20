@@ -1,0 +1,32 @@
+﻿namespace CrafterBox.Models.Plasma
+{
+    public enum AnimationKind
+    {
+        BigPulse,
+        Breathing,
+        Chase,
+        Comet,
+        Confetti,
+        CyberpunkWave,
+        DualLarsonScanner,
+        EyeOfSauron,
+        Fire,
+        GradientDrift,
+        Halloween,
+        KingsDay,
+        MeteorRain,
+        NorthernLights,
+        NewtonsCradle,
+        OceanShimmer,
+        Portal,
+        Prism,
+        Rainbow,
+        SegmentedBreathing,
+        SolarFlare,
+        SpiritLight,
+        Splatoon,
+        SunriseSunset,
+        Twinkle,
+        Zipper
+    }
+}
