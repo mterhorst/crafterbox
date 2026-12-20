@@ -1,0 +1,46 @@
+name: Sync from staging
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout target (crafterbox)
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          path: target
+          token: ${{ secrets.SYNC_PAT }}
+
+      - name: Checkout source (crafterbox-staging)
+        uses: actions/checkout@v7
+        with:
+          repository: mterhorst/crafterbox-staging
+          ref: main
+          token: ${{ secrets.SYNC_PAT }}
+          path: source
+
+      - name: Sync files
+        run: |
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github/workflows/sync.yml' \
+            source/ target/
+
+      - name: Commit and push
+        working-directory: target
+        run: |
+          git config user.name "mterhorst"
+          git config user.email "24865628+mterhorst@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to sync."
+            exit 0
+          fi
+          git commit -m "sync  $(date -u +%Y-%m-%d)"
+          git push origin main
